@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import FileExplorer from './components/FileExplorer';
 import CodeEditor from './components/CodeEditor';
 import TerminalWrapper from './components/TerminalWrapper';
 import CustomKeyboard from './components/CustomKeyboard';
+import Pty from './plugins/PtyPlugin';
 import './App.css';
 
 function App() {
@@ -13,7 +15,6 @@ function App() {
   const [code, setCode] = useState('print("Hello Mobile IDE!")\n');
 
   const handleInsertSymbol = (symbol) => {
-    // Basic implementation: append symbol to code
     setCode((prev) => prev + symbol);
   };
 
@@ -22,6 +23,28 @@ function App() {
     setFiles([...files, { name: newFileName, type: 'file' }]);
     setActiveFile(newFileName);
     setCode('# New Script\n');
+  };
+
+  const handleRunScript = async () => {
+    try {
+      // Save current script to Data directory
+      const path = `workspace/${activeFile}`;
+      await Filesystem.writeFile({
+        path,
+        data: code,
+        directory: Directory.Data,
+        encoding: Encoding.UTF8,
+        recursive: true
+      });
+      
+      // Tell terminal to execute it via bash
+      // We assume python will eventually be installed in the environment
+      const scriptPath = `/data/data/com.cyberian.pythonics/files/workspace/${activeFile}`;
+      await Pty.write({ data: `python ${scriptPath}\n` });
+    } catch (e) {
+      console.error('Failed to run script', e);
+      await Pty.write({ data: `echo "Failed to run script: ${e.message}"\n` });
+    }
   };
 
   return (
@@ -35,6 +58,10 @@ function App() {
       </div>
       <div className="app-main">
         <div className="app-editor-section">
+          <div className="editor-toolbar">
+             <span className="active-file-label">{activeFile}</span>
+             <button className="run-btn" onClick={handleRunScript}>▶ Run</button>
+          </div>
           <CodeEditor value={code} onChange={setCode} />
         </div>
         <div className="app-keyboard-section">

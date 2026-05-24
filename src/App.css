@@ -32,6 +32,43 @@ html, body, #root {
   flex: 1;
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  background-color: #252526;
+  border-bottom: 1px solid #1e1e1e;
+}
+
+.active-file-label {
+  color: #cccccc;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+}
+
+.run-btn {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.run-btn:hover {
+  background-color: #45a049;
+}
+
+.run-btn:active {
+  transform: scale(0.96);
 }
 
 .app-keyboard-section {
