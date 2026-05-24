@@ -2,7 +2,7 @@
 
 ## 1. Introduction
 ### 1.1 Purpose
-The purpose of this document is to define the software architecture and design for the Mobile Python IDE. It details the system architecture, component design, and integration mechanisms required to support standard IDE features, an interactive Python REPL, an inbuilt bash terminal, and comprehensive package management via `pip` and `conda`/Anaconda.
+The purpose of this document is to define the software architecture and design for the Mobile Python IDE. It details the system architecture, component design, and integration mechanisms required to support standard IDE features (like our Vite/React front-end), an interactive Python REPL, an inbuilt bash terminal, and comprehensive package management via `pip` and `conda`/Anaconda.
 
 ### 1.2 Scope
 This document covers the architectural design of the mobile application, focusing on how the user interface communicates with the underlying execution environments (Python runtime and Bash shell) and how package management (Pip/Conda) and version control (Git) are implemented within the constraints of the Android operating system.
@@ -20,13 +20,13 @@ The system follows a layered architecture, consisting of three primary layers:
 ## 3. Component Design
 
 ### 3.1 Presentation Layer (UI Components)
-- **Code Editor Module**: Features a specialized text view integrated with language servers (LSP) for Python to provide syntax highlighting, auto-completion, and linting.
-- **Terminal Emulator Module**: Renders a virtual console (using libraries like `xterm.js` or native equivalents) connected to the backend PTY. It supports multiple tabs for the Bash shell and the Python REPL.
+- **Code Editor Module**: Features a specialized text view (powered by CodeMirror 6) integrated with linting and language servers (LSP) for Python to provide syntax highlighting, auto-completion, and error checking.
+- **Terminal Emulator Module**: Renders a virtual console using `xterm.js` connected to the backend PTY via Capacitor. It supports multiple tabs for the Bash shell and the Python REPL.
 - **Package Manager UI**: A graphical interface that wraps `pip` and `conda` CLI commands, allowing users to visually search, install, and manage packages.
 - **File Explorer Module**: Provides a visual representation of the sandbox filesystem, allowing users to interact with scripts, environments, and directories.
 
 ### 3.2 Bridge / Integration Layer
-- **PTY Manager**: Manages pseudo-terminal instances. When a user opens a terminal, the PTY Manager spawns a `bash` or `python` process and streams standard input/output (stdin/stdout/stderr) between the UI Terminal Emulator and the process.
+- **PTY Manager**: Manages pseudo-terminal instances using a custom Android Capacitor plugin (`PtyPlugin`). When a user opens a terminal, the PTY Manager spawns a `bash` or `python` process and streams standard input/output (stdin/stdout/stderr) between the UI Terminal Emulator and the process.
 - **Task Runner**: Executes background tasks such as compiling scripts or installing dependencies without blocking the main UI thread.
 
 ### 3.3 Execution & Environment Layer

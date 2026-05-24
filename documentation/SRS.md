@@ -21,9 +21,10 @@ The Mobile Python IDE is designed specifically for Android smartphones and table
 The Mobile Python IDE is a standalone Android mobile application (built using the Capacitor framework) that does not require an active internet connection to execute standard Python code. It embeds a Python interpreter, `git`, and Linux utilities directly into the mobile application package.
 
 ### 2.2 Product Functions
-- **Script Editor**: A robust text editor with line numbers, syntax highlighting, and basic code completion.
-- **Script Execution**: The ability to run Python scripts directly on the mobile device and view the standard output and error streams.
-- **Interactive Mode (REPL)**: A fully functional interactive Python shell for quick testing and experimentation.
+- **Script Editor**: A robust text editor (implemented with CodeMirror) with line numbers, syntax highlighting, active linting, and basic code completion.
+- **Script Execution**: The ability to run Python scripts directly on the mobile device via a "Run" button and view the standard output and error streams.
+- **Interactive Mode (REPL)**: A fully functional interactive Python shell for quick testing and experimentation, accessible via a "Launch REPL" button.
+- **Package Management**: A dedicated sidebar UI to search, manage, and install third-party Python packages.
 - **File Management & Version Control**: Create, open, save, delete, and organize Python (`.py`) files into folders, with built-in `git` support.
 - **Custom Keyboard Extension**: A virtual keyboard row containing frequently used programming symbols (e.g., `_`, `[`, `]`, `{`, `}`, `:`, indent) to speed up coding on touch screens.
 
@@ -52,15 +53,16 @@ The target audience ranges from beginners learning Python to experienced develop
 - **FR-3**: The system shall provide a directory browser to open existing files.
 - **FR-4**: The system shall allow users to delete and rename files and folders.
 - **FR-4b**: The system shall support basic `git` operations (clone, commit, push, pull, status) via the inbuilt bash terminal or GUI extensions.
+- **FR-4c**: The system shall provide a Package Management sidebar UI to easily search and install packages.
 
 #### 3.2.2 Code Editor
-- **FR-5**: The editor shall provide syntax highlighting for Python keywords, strings, comments, and variables.
+- **FR-5**: The editor shall provide syntax highlighting for Python keywords, strings, comments, and variables, as well as active linting for error detection.
 - **FR-6**: The editor shall auto-indent code following Python standards (e.g., after a colon).
 - **FR-7**: The editor shall display line numbers.
 - **FR-8**: The editor shall allow undo and redo actions.
 
 #### 3.2.3 Script Execution
-- **FR-9**: The user shall be able to trigger script execution via a "Run" button.
+- **FR-9**: The user shall be able to trigger script execution via a "Run" button or launch an interactive session via a "Launch REPL" button.
 - **FR-10**: The system shall compile and execute the active Python script using an embedded Python runtime.
 - **FR-11**: The system shall display `stdout` (print statements) and `stderr` (exceptions/errors) in a dedicated Output console.
 - **FR-12**: The system shall gracefully handle infinite loops by providing a "Stop" or "Interrupt" (Ctrl+C equivalent) button during execution.
