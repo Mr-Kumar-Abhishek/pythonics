@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">pythonics</string>
+    <string name="title_activity_main">pythonics</string>
+    <string name="package_name">com.cyberian.pythonics</string>
+    <string name="custom_url_scheme">com.cyberian.pythonics</string>
+</resources>
