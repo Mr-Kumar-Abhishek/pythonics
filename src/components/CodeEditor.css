@@ -1,0 +1,18 @@
+.code-editor-wrapper {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #1e1e1e;
+  overflow: hidden;
+}
+
+.codemirror-instance {
+  flex: 1;
+  font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+  font-size: 14px;
+}
+
+.cm-theme-vscodeDark .cm-scroller {
+  font-family: inherit;
+}
