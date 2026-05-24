@@ -6,7 +6,7 @@
 This document provides the software requirements for a Mobile Python IDE application. The purpose of this application is to provide a complete, on-the-go Python programming environment for mobile devices, enabling users to write, execute, and debug Python scripts, as well as interact with a Python REPL (Read-Eval-Print Loop).
 
 ### 1.2 Scope
-The Mobile Python IDE is designed for smartphones and tablets. It includes a text editor with syntax highlighting, a file manager for organizing scripts, a built-in Python interpreter for running code locally, and an interactive shell mode. It is intended for students, hobbyists, and professionals who need to write and test Python code while away from a traditional desktop environment.
+The Mobile Python IDE is designed specifically for Android smartphones and tablets. It includes a text editor with syntax highlighting, a file manager for organizing scripts, built-in `git` version control support, a built-in Python interpreter for running code locally, and an interactive shell mode. It is intended for students, hobbyists, and professionals who need to write and test Python code while away from a traditional desktop environment.
 
 ### 1.3 Definitions, Acronyms, and Abbreviations
 - **IDE**: Integrated Development Environment
@@ -18,13 +18,13 @@ The Mobile Python IDE is designed for smartphones and tablets. It includes a tex
 ## 2. Overall Description
 
 ### 2.1 Product Perspective
-The Mobile Python IDE is a standalone mobile application (available on iOS and Android) that does not require an active internet connection to execute standard Python code. It embeds a Python interpreter directly into the mobile application package.
+The Mobile Python IDE is a standalone Android mobile application (built using the Capacitor framework) that does not require an active internet connection to execute standard Python code. It embeds a Python interpreter, `git`, and Linux utilities directly into the mobile application package.
 
 ### 2.2 Product Functions
 - **Script Editor**: A robust text editor with line numbers, syntax highlighting, and basic code completion.
 - **Script Execution**: The ability to run Python scripts directly on the mobile device and view the standard output and error streams.
 - **Interactive Mode (REPL)**: A fully functional interactive Python shell for quick testing and experimentation.
-- **File Management**: Create, open, save, delete, and organize Python (`.py`) files into folders.
+- **File Management & Version Control**: Create, open, save, delete, and organize Python (`.py`) files into folders, with built-in `git` support.
 - **Custom Keyboard Extension**: A virtual keyboard row containing frequently used programming symbols (e.g., `_`, `[`, `]`, `{`, `}`, `:`, indent) to speed up coding on touch screens.
 
 ### 2.3 User Characteristics
@@ -46,11 +46,12 @@ The target audience ranges from beginners learning Python to experienced develop
 
 ### 3.2 Functional Requirements
 
-#### 3.2.1 File Management
+#### 3.2.1 File Management & Version Control
 - **FR-1**: The system shall allow users to create new Python files.
 - **FR-2**: The system shall allow users to save the current file.
 - **FR-3**: The system shall provide a directory browser to open existing files.
 - **FR-4**: The system shall allow users to delete and rename files and folders.
+- **FR-4b**: The system shall support basic `git` operations (clone, commit, push, pull, status) via the inbuilt bash terminal or GUI extensions.
 
 #### 3.2.2 Code Editor
 - **FR-5**: The editor shall provide syntax highlighting for Python keywords, strings, comments, and variables.
