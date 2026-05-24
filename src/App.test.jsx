@@ -23,8 +23,8 @@ describe('App Layout Component', () => {
   it('renders all main sections of the IDE', () => {
     render(<App />);
     
-    // File Explorer
-    expect(screen.getByText('Explorer')).toBeInTheDocument();
+    // File Explorer (may be found multiple times due to tab and title)
+    expect(screen.getAllByText('Explorer').length).toBeGreaterThan(0);
     
     // Terminal
     expect(screen.getByTestId('terminal-container')).toBeInTheDocument();

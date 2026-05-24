@@ -4,10 +4,12 @@ import FileExplorer from './components/FileExplorer';
 import CodeEditor from './components/CodeEditor';
 import TerminalWrapper from './components/TerminalWrapper';
 import CustomKeyboard from './components/CustomKeyboard';
+import PackageManager from './components/PackageManager';
 import Pty from './plugins/PtyPlugin';
 import './App.css';
 
 function App() {
+  const [activeTab, setActiveTab] = useState('explorer');
   const [files, setFiles] = useState([
     { name: 'main.py', type: 'file' }
   ]);
@@ -27,7 +29,6 @@ function App() {
 
   const handleRunScript = async () => {
     try {
-      // Save current script to Data directory
       const path = `workspace/${activeFile}`;
       await Filesystem.writeFile({
         path,
@@ -37,8 +38,6 @@ function App() {
         recursive: true
       });
       
-      // Tell terminal to execute it via bash
-      // We assume python will eventually be installed in the environment
       const scriptPath = `/data/data/com.cyberian.pythonics/files/workspace/${activeFile}`;
       await Pty.write({ data: `python ${scriptPath}\n` });
     } catch (e) {
@@ -47,14 +46,43 @@ function App() {
     }
   };
 
+  const handleInstallPackage = async (command) => {
+    try {
+      await Pty.write({ data: command });
+    } catch (e) {
+      console.error('Failed to send install command', e);
+    }
+  };
+
   return (
     <div className="app-container">
-      <div className="app-sidebar">
-        <FileExplorer 
-          files={files} 
-          onFileSelect={setActiveFile} 
-          onCreateFile={handleCreateFile} 
-        />
+      <div className="app-sidebar-wrapper">
+        <div className="app-sidebar-tabs">
+          <button 
+            className={`sidebar-tab ${activeTab === 'explorer' ? 'active' : ''}`}
+            onClick={() => setActiveTab('explorer')}
+          >
+            Explorer
+          </button>
+          <button 
+            className={`sidebar-tab ${activeTab === 'packages' ? 'active' : ''}`}
+            onClick={() => setActiveTab('packages')}
+          >
+            Packages
+          </button>
+        </div>
+        <div className="app-sidebar-content">
+          {activeTab === 'explorer' && (
+            <FileExplorer 
+              files={files} 
+              onFileSelect={setActiveFile} 
+              onCreateFile={handleCreateFile} 
+            />
+          )}
+          {activeTab === 'packages' && (
+            <PackageManager onInstall={handleInstallPackage} />
+          )}
+        </div>
       </div>
       <div className="app-main">
         <div className="app-editor-section">
