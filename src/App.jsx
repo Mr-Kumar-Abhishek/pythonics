@@ -54,6 +54,14 @@ function App() {
     }
   };
 
+  const handleLaunchRepl = async () => {
+    try {
+      await Pty.write({ data: `python\n` });
+    } catch (e) {
+      console.error('Failed to launch REPL', e);
+    }
+  };
+
   return (
     <div className="app-container">
       <div className="app-sidebar-wrapper">
@@ -88,7 +96,10 @@ function App() {
         <div className="app-editor-section">
           <div className="editor-toolbar">
              <span className="active-file-label">{activeFile}</span>
-             <button className="run-btn" onClick={handleRunScript}>▶ Run</button>
+             <div className="toolbar-actions">
+               <button className="repl-btn" onClick={handleLaunchRepl}>💬 REPL</button>
+               <button className="run-btn" onClick={handleRunScript}>▶ Run</button>
+             </div>
           </div>
           <CodeEditor value={code} onChange={setCode} />
         </div>

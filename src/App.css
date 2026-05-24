@@ -87,8 +87,12 @@ html, body, #root {
   font-family: 'Inter', sans-serif;
 }
 
-.run-btn {
-  background-color: #4CAF50;
+.toolbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.run-btn, .repl-btn {
   color: white;
   border: none;
   border-radius: 4px;
@@ -99,11 +103,23 @@ html, body, #root {
   transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
+.run-btn {
+  background-color: #4CAF50;
+}
+
 .run-btn:hover {
   background-color: #45a049;
 }
 
-.run-btn:active {
+.repl-btn {
+  background-color: #0e639c;
+}
+
+.repl-btn:hover {
+  background-color: #1177bb;
+}
+
+.run-btn:active, .repl-btn:active {
   transform: scale(0.96);
 }
 
