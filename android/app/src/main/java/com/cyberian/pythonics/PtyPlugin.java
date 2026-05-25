@@ -24,16 +24,34 @@ public class PtyPlugin extends Plugin {
 
     @PluginMethod
     public void startProcess(PluginCall call) {
-        String command = call.getString("command", "/system/bin/sh");
-
+        String command = call.getString("command", "/bin/bash");
+        
         try {
             if (process != null) {
                 process.destroy();
             }
 
-            ProcessBuilder pb = new ProcessBuilder(command);
+            File rootfsDir = new File(getContext().getFilesDir(), "rootfs");
+            File prootBinary = new File(getContext().getFilesDir(), "proot");
+            
+            ProcessBuilder pb;
+            if (rootfsDir.exists() && prootBinary.exists()) {
+                // Execute using proot sandbox
+                pb = new ProcessBuilder(
+                    prootBinary.getAbsolutePath(),
+                    "-0", // simulate root
+                    "-r", rootfsDir.getAbsolutePath(),
+                    "-b", "/dev", "-b", "/sys", "-b", "/proc",
+                    "-w", "/root",
+                    "/bin/sh", "-c", command
+                );
+            } else {
+                // Fallback to basic Android shell
+                pb = new ProcessBuilder("/system/bin/sh", "-c", command);
+            }
+            
             pb.directory(getContext().getFilesDir());
-            // pb.redirectErrorStream(true); // Combine stdout and stderr if desired
+            // pb.redirectErrorStream(true);
             
             process = pb.start();
 

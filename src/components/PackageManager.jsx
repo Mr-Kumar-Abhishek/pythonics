@@ -3,13 +3,15 @@ import './PackageManager.css';
 
 const PackageManager = ({ onInstall }) => {
   const [packageName, setPackageName] = useState('');
-  const [manager, setManager] = useState('pip');
+  const [manager, setManager] = useState('pip3');
 
   const handleInstall = (e) => {
     e.preventDefault();
     if (!packageName.trim()) return;
     
-    const command = `${manager} install ${packageName.trim()}\n`;
+    // APT requires sudo/root or apt-get in proot, handled automatically by our proot -0 flag
+    const cmdPrefix = manager === 'apt' ? 'apt-get' : manager;
+    const command = `${cmdPrefix} install -y ${packageName.trim()}\n`;
     if (onInstall) {
       onInstall(command);
     }
@@ -27,17 +29,17 @@ const PackageManager = ({ onInstall }) => {
           <div className="pm-toggle-group">
             <button 
               type="button" 
-              className={`pm-toggle-btn ${manager === 'pip' ? 'active' : ''}`}
-              onClick={() => setManager('pip')}
+              className={`pm-toggle-btn ${manager === 'pip3' ? 'active' : ''}`}
+              onClick={() => setManager('pip3')}
             >
-              pip
+              pip3
             </button>
             <button 
               type="button" 
-              className={`pm-toggle-btn ${manager === 'conda' ? 'active' : ''}`}
-              onClick={() => setManager('conda')}
+              className={`pm-toggle-btn ${manager === 'apt' ? 'active' : ''}`}
+              onClick={() => setManager('apt')}
             >
-              conda
+              apt
             </button>
           </div>
           

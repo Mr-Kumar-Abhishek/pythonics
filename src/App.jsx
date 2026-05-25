@@ -39,7 +39,7 @@ function App() {
       });
       
       const scriptPath = `/data/data/com.cyberian.pythonics/files/workspace/${activeFile}`;
-      await Pty.write({ data: `python ${scriptPath}\n` });
+      await Pty.write({ data: `python3 ${scriptPath}\n` });
     } catch (e) {
       console.error('Failed to run script', e);
       await Pty.write({ data: `echo "Failed to run script: ${e.message}"\n` });
@@ -56,7 +56,7 @@ function App() {
 
   const handleLaunchRepl = async () => {
     try {
-      await Pty.write({ data: `python\n` });
+      await Pty.write({ data: `python3\n` });
     } catch (e) {
       console.error('Failed to launch REPL', e);
     }

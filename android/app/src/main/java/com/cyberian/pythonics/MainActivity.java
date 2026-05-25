@@ -8,5 +8,8 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         registerPlugin(PtyPlugin.class);
+        
+        // Initialize the Ubuntu Rootfs environment via Play Asset Delivery
+        BootstrapManager.setupRootfs(this, null);
     }
 }

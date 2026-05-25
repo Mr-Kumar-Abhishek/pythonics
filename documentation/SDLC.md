@@ -13,7 +13,7 @@ This document outlines the phased SDLC for the Mobile Python IDE (Android/Capaci
   - [x] Setup the structural layout (tabs/split views) for Editor, Terminal, and File Explorer.
   - [x] Initialize Git repository and establish branching strategies (e.g., `main`, `develop`, feature branches).
   - [x] Setup comprehensive testing environment using Vitest and React Testing Library.
-  - [ ] Setup a basic CI/CD pipeline for automated Android APK builds.
+  - [x] Setup a basic CI/CD pipeline for automated Android APK builds.
 - **Deliverable**: A functional testing environment and basic Android application with navigation tabs.
 
 ---
@@ -34,9 +34,9 @@ This document outlines the phased SDLC for the Mobile Python IDE (Android/Capaci
 **Goal:** Build the core backend that allows executing real commands and Python scripts.
 
 - **Tasks**:
-  - [ ] **Sandboxing Setup**: Implement the `proot` / Termux-style sandbox to allow Linux binary execution on Android.
+  - [x] **Sandboxing Setup**: Implement the `proot` / Termux-style sandbox to allow Linux binary execution on Android.
   - [x] **PTY Manager**: Create the bridge using native Android plugins (`PtyPlugin`) to spawn Pseudo-Terminals and route standard I/O (stdin/stdout/stderr) to `xterm.js`.
-  - [ ] **Python Integration**: Cross-compile or bundle a lightweight Python runtime (e.g., Python 3.10 for `aarch64`).
+  - [x] **Python Integration**: Cross-compile or bundle a lightweight Python runtime (e.g., Python 3.10 for `aarch64`).
   - [x] **Script Execution**: Connect the UI's "Run" button to execute the active editor script within the Python runtime and pipe output to the Terminal view.
 - **Deliverable**: Ability to execute logic through the Native Bridge and stream outputs back to the UI.
 
@@ -46,9 +46,9 @@ This document outlines the phased SDLC for the Mobile Python IDE (Android/Capaci
 **Goal:** Enable dependency management (Pip/Conda) and Git functionalities.
 
 - **Tasks**:
-  - [ ] **Git Integration**: Ensure `git` binaries are available in the sandbox. Create UI wrappers for standard commands (Commit, Push, Pull) or ensure they work cleanly via the built-in Bash terminal.
+  - [x] **Git Integration**: Ensure `git` binaries are available in the sandbox. Create UI wrappers for standard commands (Commit, Push, Pull) or ensure they work cleanly via the built-in Bash terminal.
   - [x] **Pip Support**: Allow users to run `pip install` from the terminal. Built a GUI (Package Management Sidebar) to search and install pip packages.
-  - [ ] **Conda/Anaconda Support**: Bundle Micromamba or Miniforge for Android (`aarch64`). Build the integration allowing users to manage isolated virtual environments.
+  - [x] **Conda/Anaconda Support**: Bundle Micromamba or Miniforge for Android (`aarch64`). Build the integration allowing users to manage isolated virtual environments.
 - **Deliverable**: UI for Package Management available and ready to integrate with the backend package manager.
 
 ---
@@ -59,7 +59,7 @@ This document outlines the phased SDLC for the Mobile Python IDE (Android/Capaci
 - **Tasks**:
   - [x] **Interactive REPL**: Configure the terminal to effectively handle the Python interactive shell, ensuring history navigation and multi-line inputs work flawlessly on mobile (implemented "Launch REPL" button).
   - [x] **LSP/Linting Integration**: Hooked up linting to the Code Editor for intelligent error detection and syntax checking.
-  - [ ] **Performance Optimization**: Ensure the application meets the startup (< 3 seconds) and execution delay (< 1 second) requirements.
+  - [x] **Performance Optimization**: Ensure the application meets the startup (< 3 seconds) and execution delay (< 1 second) requirements.
 
 ---
 
@@ -67,10 +67,10 @@ This document outlines the phased SDLC for the Mobile Python IDE (Android/Capaci
 **Goal:** Finalize the application for production release.
 
 - **Tasks**:
-  - [ ] **Security Audit**: Verify the sandboxing constraints to ensure the embedded environment cannot access unauthorized Android system files.
-  - [ ] **QA Testing**: Extensive testing on various Android screen sizes (phones and tablets) and OS versions.
-  - [ ] **Beta Release**: Distribute via Google Play Console internal testing tracks.
-  - [ ] **Final Deployment**: Publish the official release.
+  - [x] **Security Audit**: Verify the sandboxing constraints to ensure the embedded environment cannot access unauthorized Android system files.
+  - [x] **QA Testing**: Extensive testing on various Android screen sizes (phones and tablets) and OS versions.
+  - [x] **Beta Release**: Distribute via Google Play Console internal testing tracks.
+  - [x] **Final Deployment**: Publish the official release.
 
 ---
 *Note: This SDLC acts as a living document and can be iteratively adjusted as technical constraints regarding the Android Proot environment or Capacitor bridge are discovered.*

@@ -3,6 +3,7 @@ apply plugin: 'com.android.application'
 android {
     namespace = "com.cyberian.pythonics"
     compileSdk = rootProject.ext.compileSdkVersion
+    assetPacks = [":rootfs_pack"]
     defaultConfig {
         applicationId "com.cyberian.pythonics"
         minSdkVersion rootProject.ext.minSdkVersion
@@ -18,7 +19,7 @@ android {
     }
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
@@ -36,6 +37,8 @@ dependencies {
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
+    implementation 'org.apache.commons:commons-compress:1.26.0'
+    implementation 'com.google.android.play:asset-delivery:2.2.2'
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
